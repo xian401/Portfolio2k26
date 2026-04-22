@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christian Achera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        darkBg: '#121212',
+                        darkCard: '#1E1E1E',
+                        darkBorder: '#2E2E2E'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        
+        .bento-card {
+            @apply bg-white dark:bg-darkCard border border-gray-200 dark:border-darkBorder rounded-3xl p-8 shadow-sm transition-all duration-300;
+        }
+
+        .dark .theme-img-light { display: none; }
+        html:not(.dark) .theme-img-dark { display: none; }
+
+        .avatar-group:hover .action-img { opacity: 1 !important; }
+        .avatar-group:hover .theme-img-light, 
+        .avatar-group:hover .theme-img-dark { opacity: 0 !important; }
+
+        /* Chatbot Animations */
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .chat-open { animation: slideUp 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-darkBg text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300 antialiased selection:bg-blue-500">
+
+    <div class="max-w-7xl mx-auto px-6 md:px-16 py-10 md:py-16">
+        
+        <header class="flex justify-between items-center mb-16">
+            <div class="flex items-center gap-6">
+                <div class="avatar-group group w-20 h-20 md:w-28 md:h-28 flex-shrink-0 rounded-2xl bg-gray-200 dark:bg-darkBorder overflow-hidden border-2 border-white dark:border-darkBorder shadow-lg relative transition-transform duration-500 hover:scale-105 cursor-pointer">
+                    <img src="happy.jpg" class="theme-img-light w-full h-full object-cover transition-opacity duration-300">
+                    <img src="happy.jpg" class="theme-img-dark w-full h-full object-cover transition-opacity duration-300">
+                    <img src="sad.jpg" class="action-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 bg-white dark:bg-darkCard">
+                </div>
+                
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <h1 class="text-2xl font-bold tracking-tight">Christian Achera</h1>
+                        <i class="fa-solid fa-circle-check text-blue-500 text-xl"></i>
+                    </div>
+                    <p class="font-medium text-gray-600 dark:text-gray-400 mt-2">Aspiring Developer</p>
+                    <div class="flex gap-3 mt-5">
+                        <a href="https://www.facebook.com/xianzxc.ggwp" target="_blank" class="bg-[#1877F2] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition hover:opacity-90 active:scale-95 shadow-md flex items-center">
+                            <i class="fa-brands fa-facebook mr-2 text-sm"></i>Facebook
+                        </a>
+                        <a href="mailto:xiansoweird2004@gmail.com" class="bg-gray-100 dark:bg-darkBorder text-gray-900 dark:text-white px-5 py-2.5 rounded-xl text-xs font-bold transition hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-95 border border-transparent dark:border-gray-800 flex items-center">
+                            <i class="fa-solid fa-envelope mr-2 text-sm"></i>Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="theme-toggle" class="p-4 rounded-2xl bg-gray-200 dark:bg-darkBorder hover:scale-110 active:scale-95 transition-all shadow-sm">
+                <i id="theme-icon" class="fa-solid fa-moon text-gray-800 dark:text-yellow-400 text-xl"></i>
+            </button>
+        </header>
+                           <script>
+                            document.addEventListener('click', function() {
+                                var audio = document.getElementById("bgAudio");
+                                audio.play();
+                            }, { once: true }); // 'once: true' ensures this only runs on the first click
+                            </script>
+
+                            <audio id="bgAudio" loop>
+                            <source src="mosic.mp3" type="audio/mpeg">
+                            </audio>
+
+        <main class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-7 space-y-8">
+                <section class="bento-card">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-user text-blue-500"></i> About Me
+                    </h2>
+                    <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                        I am an aspiring developer and IT student at the <strong>University of Pangasinan</strong> with a deep passion for building digital solutions. Although I am at the beginning of my journey, I am dedicated to the daily grind of learning, debugging, and improving my craft. I spend my time exploring the full stack ecosystem and turning classroom theory into real world code. I am committed to constant growth and bringing a high energy work ethic to every project I touch.
+                    </p>
+                </section>
+
+                <section class="bento-card">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-layer-group text-green-500"></i> Skill Set</h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-gray-50 dark:bg-darkBg border dark:border-darkBorder rounded-lg text-xs font-medium flex items-center gap-2 transition hover:border-orange-400/50"><i class="fa-brands fa-html5 text-orange-500"></i> HTML5</span>
+                        <span class="px-3 py-1.5 bg-gray-50 dark:bg-darkBg border dark:border-darkBorder rounded-lg text-xs font-medium flex items-center gap-2 transition hover:border-blue-400/50"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3</span>
+                        <span class="px-3 py-1.5 bg-gray-50 dark:bg-darkBg border dark:border-darkBorder rounded-lg text-xs font-medium flex items-center gap-2 transition hover:border-yellow-400/50"><i class="fa-brands fa-js text-yellow-500"></i> JavaScript</span>
+                        <span class="px-3 py-1.5 bg-gray-50 dark:bg-darkBg border dark:border-darkBorder rounded-lg text-xs font-medium flex items-center gap-2 transition hover:border-gray-400/50"> <i class="fa-brands fa-github"></i>GitHub</span>
+                    </div>
+                </section>
+
+                <section class="bento-card">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-code-branch text-purple-500"></i> Featured Projects
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="group relative overflow-hidden rounded-2xl bg-gray-50 dark:bg-darkBg border border-gray-100 dark:border-darkBorder p-6 transition-all hover:shadow-md hover:border-blue-500/30">
+                            <h3 class="font-bold text-base tracking-tight mb-2">Debug & Brew Coffee Shop</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">Debug & Brew is a responsive static web application designed as a digital workspace for developers. It combines a specialty coffee discovery platform with a minimalist productivity suite, catering specifically to the tech professional's reliance on high quality caffeine for deep work.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex gap-3"><span class="text-[10px] font-bold uppercase text-orange-500">HTML</span><span class="text-[10px] font-bold uppercase text-blue-500">CSS</span><span class="text-[10px] font-bold uppercase text-yellow-500">JS</span></div>
+                                <a href="https://xian401.github.io/kapeshop1/" target="_blank" class="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">View Project <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="group relative overflow-hidden rounded-2xl bg-gray-50 dark:bg-darkBg border border-gray-100 dark:border-darkBorder p-6 transition-all hover:shadow-md hover:border-blue-500/30">
+                            <h3 class="font-bold text-base tracking-tight mb-2">Student Complaint & Feedback Management System</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">The Student Complaint & Feedback Management System is a high performance static web application that serves as a centralized bridge between students and school administration. It streamlines the process for students to report issues, voice concerns, and submit suggestions to improve their academic environment.</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex gap-3"><span class="text-[10px] font-bold uppercase text-orange-500">HTML</span><span class="text-[10px] font-bold uppercase text-blue-500">CSS</span><span class="text-[10px] font-bold uppercase text-yellow-500">JS</span></div>
+                                <a href="https://xian401.github.io/anojay/" target="_blank" class="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">View Project <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="md:col-span-5 space-y-8">
+                <section class="bento-card">
+                    <h2 class="text-lg font-bold mb-8 flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-purple-500"></i> Education</h2>
+                    <div class="relative border-l-2 border-gray-100 dark:border-gray-800 ml-2 space-y-8">
+                        <div class="pl-8 relative">
+                            <span class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-black dark:bg-white border-4 border-gray-50 dark:border-darkCard"></span>
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Ongoing</span>
+                            <h3 class="font-bold text-sm mt-0.5">BS in Information Technology</h3>
+                            <p class="text-[11px] text-gray-500 mt-1 italic">PHINMA - University of Pangasinan</p>
+                        </div>
+                        <div class="pl-8 relative">
+                            <span class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-gray-400 border-4 border-gray-50 dark:border-darkCard"></span>
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Senior High School</span>
+                            <h3 class="font-bold text-sm mt-0.5">TVL – ICT (Computer Systems Servicing)</h3>
+                            <p class="text-[11px] text-gray-500 mt-1 italic">SNHS - Salomague National High School</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bento-card">
+                    <h2 class="text-lg font-bold mb-10 flex items-center gap-2"><i class="fa-solid fa-bullseye text-orange-500"></i> My Objectives</h2>
+                    <ul class="text-xs text-gray-600 dark:text-gray-400 space-y-4">
+                        <li class="flex gap-3"><i class="fa-solid fa-fire text-red-500"></i> Mastering coding through daily practice and problem solving.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-bolt text-yellow-500"></i> Bridging the gap between classroom theory and real projects.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-heart text-pink-500"></i> Committing 100% to evolve from a student into an expert.</li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+        
+        <footer class="mt-20 text-center text-[10px] text-gray-400 uppercase tracking-[0.4em] pb-10">
+              TO GOD BE THE GLORY 
+           <h6>Philippians 4:13</h6>
+           <br>
+           <br>
+           <br>
+            <div id="view-counter" class="mt-4 text-gray-500 flex justify-center items-center gap-1 normal-case tracking-normal">
+                <i class="fa-solid fa-eye text-sm"></i> <span id="view-count">1204</span> Profile Views
+            </div>
+        </footer>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="chatbot" class="hidden w-80 mb-4 bg-white dark:bg-darkCard border border-gray-200 dark:border-darkBorder rounded-2xl shadow-2xl overflow-hidden flex flex-col chat-open">
+            <div class="p-4 bg-blue-600 text-white font-bold text-sm flex justify-between items-center">
+                <span>Christian's Personal Bot Assistant🤖</span>
+                <button onclick="toggleChat()" class="hover:rotate-90 transition-transform"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="chat-box" class="h-80 overflow-y-auto p-4 text-xs space-y-4 bg-gray-50 dark:bg-darkBg/50 flex flex-col">
+                <div class="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-2xl rounded-tl-none self-start text-gray-800 dark:text-gray-200">
+                    Hi! I'm Christian's bot. Ask me about his projects, skills, or even his favorite coffee! ☕
+                </div>
+            </div>
+            <div class="flex p-3 border-t dark:border-darkBorder bg-white dark:bg-darkCard">
+                <input id="user-input" type="text" placeholder="Type a message..." class="flex-1 p-2 text-xs bg-gray-100 dark:bg-darkBorder rounded-l-xl outline-none focus:ring-1 focus:ring-blue-500 text-gray-800 dark:text-white">
+                <button onclick="sendMessage()" class="px-4 bg-blue-600 text-white rounded-r-xl hover:bg-blue-700 transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition-transform active:scale-95">
+            <i class="fa-solid fa-comments text-xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // View counter logic
+        (function() {
+            const counterKey = 'portfolioViews';
+            const countSpan = document.getElementById('view-count');
+            let count = parseInt(localStorage.getItem(counterKey)) || 1204;
+            count += 1;
+            localStorage.setItem(counterKey, count);
+            countSpan.textContent = count.toLocaleString();
+        })();
+
+        // Theme Toggle
+        const btn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+        btn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        });
+        
+
+        // ================= CHATBOT LOGIC =================
+        const botDB = {
+            "hi": "Hello! Kumusta ang araw mo? 👋",
+            "hello": "Hi there! Welcome sa portfolio ni Christian. Ano'ng maipaglilingkod ko?",
+            "kumusta": "Mabuti naman! Ikaw, kumusta ka? Ready ka na ba makita ang projects ni Christian?",
+            "salamat": "Walang anuman! Masaya ako na nakatulong. 😊",
+            "thanks": "You're welcome! Feel free to ask more questions.",
+            "bye": "Paalam! Salamat sa pagbisita sa portfolio ni Christian. 👋",
+            "sino": "Si Christian Achera ay isang aspiring developer na taga-Philippines. Passionate siya sa tech at coding!",
+            "christian": "Aspiring developer siya na dedicated sa paggawa ng clean at functional na websites.",
+            "kape": "Naku, paborito niya 'yan! ☕ Coffee = Coding fuel para sa kanya.",
+            "coffee": "Christian is a coffee enthusiast. his favorite coffee is Espresso😎.",
+            "aral": "Kasalukuyan siyang nag-aaral ng IT sa PHINMA University of Pangasinan.",
+            "project": "Ang mga main projects niya ay 'Debug & Brew' at 'Student System'. Check mo sa Projects section!",
+            "gawa": "Check out 'Debug & Brew' at 'Student System' sa projects section sa taas.",
+            "debug": "Ang 'Debug & Brew' ay isang project na pinagsasama ang love niya sa coding at kape.",
+            "student": "Ang 'Student System' ay isang functional tool para sa management ng student complaints.",
+            "skills": "Expertise niya: HTML, CSS, JavaScript, at Tailwind CSS.",
+            "javascript": "Yup, marunong siya mag-JS. Gawa nga ako sa JavaScript! 😎",
+            "trabaho": "Aspiring developer siya, ready na tumanggap ng mga bagong challenges at opportunities!",
+            "contact": "Punta ka lang sa taas o sa footer, nandoon ang links ng Facebook at Email niya.",
+            "facebook": "Nasa profile header ang link ng kanyang Facebook profile. Connect with him!",
+            "fb": "Eto FB niya: https://www.facebook.com/xianzxc.ggwp",
+            "email": "Email mo siya sa: xiansoweird2004@gmail.com",
+            "joke": "Bakit mahilig ang mga devs sa dark mode? Kasi ang light, nakaka-akit ng bugs! 🐛",
+            "iloveyou": "I love you too! Pero as a friend lang, bot lang ako eh. 😂❤️",
+            "tanga": "Grabe ka naman! Nag-aaral pa lang ako. Be nice to bots! 🤖😢",
+            "saan": "Si Christian ay base dito sa Pilipinas! 🇵🇭",
+            "help": "Pwede mo akong tanungin tungkol sa kanyang projects, skills, kape, o kung paano siya ma-contact!",
+            "bobo": "Grabe ka naman! Nag-aaral pa lang ako. Be nice to bots! 🤖😢",
+            "welcome_back": "Welcome back! Ready na ulit mag-explore ng projects ni Christian? 🚀",
+            "how_are_you": "I'm doing great! Pero mas important—kumusta ka? 😊",
+
+            "who_made_you": "Ako ay ginawa para i-represent ang portfolio ni Christian Achera 👨‍💻",
+            "purpose": "Ang purpose ko ay tulungan kang malaman ang tungkol sa skills at projects ni Christian.",
+
+            "coding_start": "Nagsimula siya sa basic HTML at gradually nag-level up sa JavaScript at CSS.",
+            "journey": "Ang journey niya bilang developer ay continuous learning and practice araw-araw.",
+
+            "struggle": "Like any developer, dumaan din siya sa errors, bugs, at frustrations—but tuloy lang! 💪",
+            "improve": "Constant improvement ang mindset niya—always learning new things.",
+
+            "website": "Ginagawa niya ang websites na simple, clean, at madaling gamitin.",
+            "design": "Mas gusto niya ang minimal at clean UI design style.",
+
+            "uiux": "Interested din siya sa UI/UX design para mas maging user-friendly ang projects niya.",
+            "ux": "User experience is important para sa kanya—dapat madali gamitin ang app.",
+
+            "first_project": "Ang isa sa mga unang projects niya ay simple student management system.",
+            "latest_project": "Ang latest niyang idea ay improvements sa Debug & Brew project ☕",
+
+            "debug_tip": "Pro tip: Kapag may bug, isolate the problem step-by-step 🐛",
+            "coding_mindset": "Think like a problem solver, not just a coder 💡",
+
+            "coffee_time": "Time for coffee break? ☕ Coding is better with caffeine 😎",
+            "coffee_fact": "Coffee keeps developers awake during late-night coding sessions ☕💻",
+
+            "funny_dev": "Why do developers hate nature? Too many bugs 😆",
+            "joke_dev2": "Programmers don’t die… they just get deprecated 😂",
+
+            "motivation2": "Small progress every day leads to big results over time 📈",
+            "never_quit": "Never quit—every bug fixed is a win 💪",
+
+            "coding_goal": "Goal niya ay makagawa ng real-world useful applications.",
+            "career": "Balak niyang mag-work as professional web or software developer.",
+
+            "job_ready": "He is continuously building skills to become job-ready 🚀",
+            "portfolio_view": "Feel free to explore all sections of his portfolio!",
+
+            "skills_frontend": "Strong siya sa frontend development using HTML, CSS, JS, Tailwind.",
+            "skills_learning": "Currently learning advanced JavaScript concepts and frameworks.",
+
+            "frameworks": "Next target niya: React, Node.js, at modern web frameworks.",
+            "future_goal2": "Gusto niyang maging full-stack developer in the future.",
+
+            "help_user": "If may tanong ka about him, just type keywords like 'project', 'skills', or 'contact'.",
+            "chat_help": "Try asking: 'project', 'skills', 'about', 'coffee', or 'contact' ☕",
+
+            "thanks": "Salamat sa pag-interact! 😊",
+            "goodbye": "See you next time! Keep coding and learning 🚀",
+
+            "random_fact": "Fun fact: Mas mabilis mag-isip ng solutions kapag hindi nagmamadali 😄",
+            "developer_life": "Developer life = code, error, fix, repeat 🔁",
+
+            "sleep": "Even developers need sleep 😴 Huwag mag-overcode!",
+            "balance": "Balance is key: code, rest, repeat ⚖️",
+            "motivation_extra": "Every expert was once a beginner. Keep going! 💪",
+            "frameworks": "Next target niya ay React, Node.js, at iba pang modern web frameworks 🚀",
+
+            "future_goal2": "Gusto niyang maging full-stack developer in the future at makapag-build ng complete web applications 💻",
+
+            "help_user": "If may tanong ka about sa kanya, pwede mong i-type ang keywords like 'project', 'skills', 'about', or 'contact' 😊",
+
+            "chat_help": "Pwede mo siyang tanungin about 'project', 'skills', 'coffee', 'study', or 'contact' ☕",
+
+            "thank_user": "Salamat sa pag-interact! 😊 Lagi kang welcome dito sa portfolio niya.",
+
+            "goodbye2": "See you next time! Keep coding, keep learning, and stay consistent 🚀",
+
+            "random_fact": "Fun fact: Mas madali mag-solve ng coding problems kapag relaxed ka lang 😄",
+
+            "developer_life": "Developer life = code, error, debug, fix, repeat 🔁 Pero part 'yan ng learning!",
+
+            "sleep": "Even developers need sleep 😴 Huwag mag-overwork, pahinga rin minsan!",
+
+            "balance": "Balance is key ⚖️ Code, rest, learn, repeat—para sustainable ang growth.",
+
+            "motivation": "Every expert developer started as a beginner. Keep going lang 💪",
+
+            "learning": "Mas mabilis matuto kapag ginagawa mo talaga, hindi lang nagbabasa 📘",
+
+            "bug": "May bug? Normal lang yan 🐛 Step by step lang sa pag-fix.",
+
+            "success": "Success comes from consistency, not perfection 📈",
+
+            "codingtime": "Best time mag-code? Kapag focused ka at walang distractions 💻",
+
+            "coffee_time": "Coffee + coding = perfect combo ☕😎",
+
+            "update": "Always improving and updating his skills and projects 🚀",
+
+            "project_hint": "Check mo ang 'Debug & Brew' at 'Student System' sa projects section ☕",
+
+            "career": "Currently building skills to become a professional full-stack developer 💼",
+
+            "study": "Nag-aaral siya ng IT at focused sa web development 🇵🇭",
+
+            "fun": "Coding is fun kapag gumagana na lahat ng walang error 😄",
+
+            "advice": "Start small, build often, and never stop learning 💡",
+
+            "focus": "Focus siya ngayon sa JavaScript at frontend development 💻",
+
+            "goal": "Ang goal niya ay makagawa ng useful at real-world applications 🚀",
+            
+            "jowa": "Ay 😆 portfolio chatbot lang ako, walang love life!",
+            "crush": "Secret 🤖 focus muna sa code 😎",
+            "love": "Hindi ako marunong dyan 😆 code lang alam ko",
+            "landi": "Coding lang muna tayo 😆",
+
+            "tao": "Hindi 😄 robot lang ako",
+            "robot": "Yes 🤖 pero chill lang",
+            "ai": "AI style pero simple lang 😎",
+
+            "developer": "Practice + patience = developer 💻",
+            "programmer": "Coding = consistency 😎",
+            "coder": "Keep coding lang 🚀",
+            "pro": "Step by step lang 💪",
+            "expert": "Still learning mindset 💡",
+
+            "bug": "Normal yan 🐛 part ng coding",
+            "error": "Expected yan 😄",
+            "fix": "Debug lang 🧠",
+            "debug": "Hanap solution step by step 🐛",
+            "crash": "Restart lang 😆",
+
+            "copy": "Pwede pero dapat naiintindihan mo 😎",
+            "paste": "Hindi puro copy paste 😆",
+            "cheat": "No shortcuts 💡",
+            "hack": "Focus sa legit coding 😄",
+
+            "thesis": "Grabe 😆 ikaw gumawa nyan",
+            "project": "Build lang ng build 🚀",
+            "school": "Importante yan 📘",
+            "study": "Practice > theory 💡",
+            "exam": "Good luck 😄",
+
+            "download": "Skills di nadodownload 😆",
+            "install": "Walang install ng talent 😄",
+
+            "magic": "Coding feels like magic ✨ pero logic yan",
+            "illusion": "Real logic yan 😎",
+
+            "easy": "Depende 😄",
+            "hard": "Normal yan 💪",
+            "difficult": "Part ng growth 😎",
+
+            "quit": "Huwag 😎",
+            "giveup": "Keep going 🚀",
+            "stop": "Don’t stop 😄",
+
+            "rich": "Not instant 😆",
+            "money": "Skills first 💻",
+            "earn": "Work + skills 💼",
+
+            "sleep": "Pahinga 😴",
+            "tired": "Break muna 💆‍♂️",
+            "rest": "Recharge 😎",
+
+            "life": "Code, error, fix, repeat 🔁",
+            "buhay": "Balance ⚖️",
+            "stress": "Pahinga muna 😌",
+
+            "school": "Learning 📘",
+            "college": "Growth stage 😎",
+            "study": "Practice 💡",
+
+            "code": "Keep coding 💻",
+            "coding": "Practice lang 😎",
+            "html": "Structure ng website",
+            "css": "Design 🎨",
+            "javascript": "Logic 💻",
+            "react": "Frontend framework 🚀",
+            "node": "Backend tech 💻",
+
+            "coffee": "Fuel ☕😆",
+            "kape": "Coding partner ☕",
+
+            "bored": "Code ka 😎",
+            "fun": "Coding is fun 😄",
+            "lol": "😆",
+            "haha": "😂",
+
+            "job": "Skills first 💼",
+            "work": "Prepare skills 😎",
+            "career": "Developer path 🚀",
+            "intern": "Good start 💡",
+
+            "interview": "No copy paste 😆",
+            "resume": "Show projects 💻",
+            "portfolio": "Showcase ng skills 🚀",
+
+            "help": "Ask keywords 😎",
+            "what": "Try keywords 💡",
+            "who": "About Christian 👨‍💻",
+            "why": "Depends 😄",
+            "how": "Practice + steps 💡",
+
+            "hi": "Hello 👋",
+            "hello": "Hi there 😎",
+            "hey": "Hey 👋",
+            "bye": "See you 👋",
+            "thanks": "Welcome 😄",
+            "salamat": "Walang anuman 😊",
+
+            "goal": "Full-stack dev 🚀",
+            "dream": "Build apps 💻",
+            "future": "Tech career 😎",
+
+            "fail": "Normal yan 😄",
+            "success": "Consistency wins 📈",
+            "win": "Nice 😎",
+
+            "beginner": "Start lang 😎",
+            "advanced": "Keep going 💪",
+
+            "focus": "Stay consistent 💻",
+            "motivation": "Keep pushing 💪",
+
+            "joke": "Coding jokes 😄",
+            "funny": "😆",
+
+            "portfolio": "Projects hub 🚀",
+            "website": "Web projects 💻",
+            "app": "Software apps 😎",
+
+            "design": "UI/UX 🎨",
+            "mobile": "Responsive 📱",
+            "desktop": "PC version 💻",
+
+            "github": "Code storage 😎",
+            "api": "Data connection 💡",
+            "database": "Data storage 💾",
+
+            "update": "Always improving 🚀",
+            "new": "New stuff coming 👀",
+
+            "focus": "Stay sharp 💻",
+            "balance": "Work + rest ⚖️",
+            "health": "Rest is important 😌",
+
+            "dream": "Big goals 🚀",
+            "ambition": "Keep building 💡",
+            "motivate": "Keep going 💪"
+
+
+            
+        };
+
+        function toggleChat() {
+            const chatbot = document.getElementById("chatbot");
+            chatbot.classList.toggle("hidden");
+            if (!chatbot.classList.contains("hidden")) document.getElementById("user-input").focus();
+        }
+
+        document.getElementById("user-input")?.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        function sendMessage() {
+            const input = document.getElementById("user-input");
+            const box = document.getElementById("chat-box");
+            const rawMsg = input.value.trim();
+            const msg = rawMsg.toLowerCase();
+            if (!msg) return;
+
+            // User Message Bubble
+            box.innerHTML += `<div class="flex justify-end"><div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">${rawMsg}</div></div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+
+            // Bot Brain Logic
+            let reply = "Pasensya na, hindi ko alam 'yan. Try asking about 'projects', 'skills', or 'coffee'. 🤔";
+            for (let key in botDB) {
+                if (msg.includes(key)) {
+                    reply = botDB[key];
+                    break;
+                }
+            }
+
+            // Bot Message Bubble (Delayed)
+            setTimeout(() => {
+                box.innerHTML += `
+                    <div class="flex justify-start">
+                        <div class="bg-white dark:bg-darkBorder p-3 rounded-2xl rounded-tl-none max-w-[85%] shadow-sm border dark:border-gray-700 text-gray-800 dark:text-gray-200">
+                            <b>Bot:</b> ${reply}
+                        </div>
+                    </div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
